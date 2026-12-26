@@ -127,7 +127,9 @@ export const getScreener = createServerFn({ method: "POST" })
       sb.from("mf_daily_fund_watch").select("sheet_category").eq("as_of", asOf).order("sheet_category").limit(5000),
     ]);
     if (error) return { rows: [], categories: [], asOf, total: count ?? 0, error: error.message };
-    const categories = [...new Set((categoryRows ?? []).map((r: any) => r.sheet_category).filter((v: unknown): v is string => typeof v === "string" && Boolean(v.trim())))];
+    const categories: string[] = Array.from(new Set<string>((categoryRows ?? [])
+      .map((r: any) => typeof r.sheet_category === "string" ? r.sheet_category.trim() : "")
+      .filter((category: string) => category.length > 0)));
     const codes = (reportRows ?? []).map((r: any) => r.scheme_code as number);
     const [metricResponse, factsheetResponse] = codes.length ? await Promise.all([
       sb.from("mf_return_metrics").select("*").in("scheme_code", codes),
@@ -139,7 +141,7 @@ export const getScreener = createServerFn({ method: "POST" })
     const rows = (reportRows ?? []).map((report: any) => {
       const computed = metrics.get(report.scheme_code);
       const returnSource = report.returns;
-      const group = asRecord(asRecord(returnSource).field_groups);
+      const group = asRecord(asRecord(returnSource)["field_groups"]);
       const risk = asRecord(group["Risk Measures"]);
       const metric = {
         ...(computed ?? {}),
@@ -147,7 +149,7 @@ export const getScreener = createServerFn({ method: "POST" })
         r_3y: computed?.r_3y ?? reportNumber(returnSource, ["annualized_returns", ""], ["3 years"]),
         r_5y: computed?.r_5y ?? reportNumber(returnSource, ["annualized_returns", ""], ["5 years"]),
         rolling_3y_avg: computed?.rolling_3y_avg ?? null,
-        sharpe_3y: computed?.sharpe_3y ?? (typeof risk.Sharpe === "number" ? risk.Sharpe : null),
+        sharpe_3y: computed?.sharpe_3y ?? (typeof risk["Sharpe"] === "number" ? risk["Sharpe"] : null),
         max_drawdown: computed?.max_drawdown ?? null,
       };
       const savedFactsheet = factsheets.get(report.scheme_code);
@@ -168,7 +170,7 @@ export const getFundDetail = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ code: z.number().int().positive() }).parse(d))
   .handler(async ({ context, data }) => {
     const sb = (context as Ctx).supabase; const code = data.code;
-    const [scheme, metrics, factsheets, managers, news] = await Promise.all([
+    const [scheme, metrics, factsheets, managers, news, watch] = await Promise.all([
       sb.from("mf_schemes").select("*").eq("scheme_code", code).maybeSingle(),
       sb.from("mf_return_metrics").select("*").eq("scheme_code", code).maybeSingle(),
       sb.from("mf_factsheets").select("*").eq("scheme_code", code).order("as_of", { ascending: false }).limit(24),
@@ -183,7 +185,7 @@ export const getFundDetail = createServerFn({ method: "POST" })
     ]) : [{ data: [] }, { data: [] }];
     const nav = await loadNav(sb, code);
     return { scheme: scheme.data, metrics: metrics.data, factsheets: factsheets.data ?? [], managers: managers.data ?? [],
-      holdings: holdings.data ?? [], sectors: sectors.data ?? [], news: news.data ?? [], watch: arguments[0], nav };
+      holdings: holdings.data ?? [], sectors: sectors.data ?? [], news: news.data ?? [], watch: watch.data, nav };
   });
 
 // ---------- News feeder: news sites (Google News RSS), Reddit, Twitter/X ----------
