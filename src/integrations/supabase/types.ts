@@ -36,6 +36,7 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string
@@ -90,6 +91,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -121,6 +123,7 @@ export type Database = {
           total_aum_cr: number | null
           total_folios: number | null
         }
+        ComputedFields: never
         Insert: {
           month: string
           net_inflow_cr?: number | null
@@ -156,6 +159,7 @@ export type Database = {
           redemption_cr: number | null
           schemes: number | null
         }
+        ComputedFields: never
         Insert: {
           aum_cr?: number | null
           avg_aum_cr?: number | null
@@ -196,6 +200,7 @@ export type Database = {
           match_terms: string[]
           sebi_definition: string
         }
+        ComputedFields: never
         Insert: {
           asset_class: string
           benchmark_name?: string | null
@@ -234,13 +239,14 @@ export type Database = {
           modified_duration: number | null
           nav: number | null
           plan: string
-          returns: Json
+          returns: NonNullable<Json>
           scheme_code: number | null
           scheme_name: string
           sheet_category: string
           source: string
           ytm: number | null
         }
+        ComputedFields: never
         Insert: {
           as_of: string
           aum_cr?: number | null
@@ -250,7 +256,7 @@ export type Database = {
           modified_duration?: number | null
           nav?: number | null
           plan?: string
-          returns?: Json
+          returns?: NonNullable<Json>
           scheme_code?: number | null
           scheme_name: string
           sheet_category: string
@@ -266,7 +272,7 @@ export type Database = {
           modified_duration?: number | null
           nav?: number | null
           plan?: string
-          returns?: Json
+          returns?: NonNullable<Json>
           scheme_code?: number | null
           scheme_name?: string
           sheet_category?: string
@@ -307,7 +313,7 @@ export type Database = {
           other_pct: number | null
           pb: number | null
           pe: number | null
-          rating_mix: Json
+          rating_mix: NonNullable<Json>
           scheme_code: number
           sharpe: number | null
           small_cap_pct: number | null
@@ -316,6 +322,7 @@ export type Database = {
           turnover_ratio: number | null
           ytm: number | null
         }
+        ComputedFields: never
         Insert: {
           as_of: string
           aum_cr?: number | null
@@ -339,7 +346,7 @@ export type Database = {
           other_pct?: number | null
           pb?: number | null
           pe?: number | null
-          rating_mix?: Json
+          rating_mix?: NonNullable<Json>
           scheme_code: number
           sharpe?: number | null
           small_cap_pct?: number | null
@@ -371,7 +378,7 @@ export type Database = {
           other_pct?: number | null
           pb?: number | null
           pe?: number | null
-          rating_mix?: Json
+          rating_mix?: NonNullable<Json>
           scheme_code?: number
           sharpe?: number | null
           small_cap_pct?: number | null
@@ -404,6 +411,7 @@ export type Database = {
           sector: string | null
           weight_pct: number
         }
+        ComputedFields: never
         Insert: {
           as_of: string
           asset_type?: string | null
@@ -449,6 +457,7 @@ export type Database = {
           name: string
           qualifications: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           created_at?: string
@@ -473,6 +482,7 @@ export type Database = {
           nav_date: string
           scheme_code: number
         }
+        ComputedFields: never
         Insert: {
           nav: number
           nav_date: string
@@ -507,6 +517,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           fetched_at?: string
@@ -568,6 +579,7 @@ export type Database = {
           sortino_3y: number | null
           volatility_1y: number | null
         }
+        ComputedFields: never
         Insert: {
           as_of: string
           computed_at?: string
@@ -635,6 +647,7 @@ export type Database = {
           scheme_code: number
           start_date: string | null
         }
+        ComputedFields: never
         Insert: {
           end_date?: string | null
           id?: string
@@ -686,6 +699,7 @@ export type Database = {
           scheme_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           fund_house?: string | null
@@ -729,6 +743,7 @@ export type Database = {
           sector: string
           weight_pct: number
         }
+        ComputedFields: never
         Insert: {
           as_of: string
           scheme_code: number
@@ -760,6 +775,7 @@ export type Database = {
           ok: boolean
           rows_written: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string
@@ -787,6 +803,7 @@ export type Database = {
           sent_at: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           article_id?: string | null
           failed_count?: number
@@ -822,6 +839,7 @@ export type Database = {
           status: string
           unsubscribe_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -847,6 +865,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
